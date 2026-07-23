@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Wildberries</title>
+    <style>
+        :root {
+            --wb-purple: #A425F2;
+            --wb-dark: #291554;
+            --wb-gray: #F6F6F9;
+            --wb-text: #242424;
+            --wb-price: #242424;
+            --wb-discount: #FF3A6E;
+            --wb-border: #E8E8EC;
+            --wb-green: #00C853;
+            --wb-orange: #FF9800;
+            --wb-red: #F44336;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #F6F6F9;
+            color: var(--wb-text);
+            padding-bottom: 70px;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(90deg, #A425F2 0%, #792EC0 100%);
+            padding: 12px 16px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .wb-icon {
+            width: 32px;
+            height: 32px;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 20px;
+            color: #A425F2;
+        }
+
+        .header-title {
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .header-super {
+            font-size: 11px;
+            color: #FFD700;
+            display: block;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .sync-status {
+            font-size: 10px;
+            color: #4CAF50;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(255,255,255,0.2);
+            padding: 4px 8px;
+            border-radius: 20px;
+        }
+
+        .sync-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #4CAF50;
+            animation: pulse 2s infinite;
+        }
+
+        .header-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+            position: relative;
+            padding: 4px;
+        }
+
+        .badge {
+            position: absolute;
+            top: -2px;
+            right: -4px;
+            background: #FF3A6E;
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            min-width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0 12px;
+        }
+
+        .screen {
+            display: none;
+            min-height: calc(100vh - 120px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .search-container {
+            padding: 12px 0;
+            position: sticky;
+            top: 56px;
+            background: #F6F6F9;
+            z-index: 50;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 16px 12px 44px;
+            border: none;
+            border-radius: 12px;
+            background: white;
+            font-size: 15px;
+            color: var(--wb-text);
+            outline: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'%3E%3C/circle%3E%3Cpath d='m21 21-4.35-4.35'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: 14px center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 16px 0 12px;
+            color: var(--wb-text);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .products-count {
+            font-size: 14px;
+            color: #999;
+            font-weight: 400;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.2s;
+            position: relative;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+        }
+
+        .product-card:active {
+            transform: scale(0.98);
+        }
+
+        .product-image {
+            width: 100%;
+            aspect-ratio: 1;
+            background: #F0F0F5;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-image-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            background: #F0F0F5;
+        }
+
+        .stock-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            color: white;
+            z-index: 2;
+            backdrop-filter: blur(4px);
+        }
+
+        .stock-high { background: rgba(0, 200, 83, 0.9); }
+        .stock-medium { background: rgba(255, 152, 0, 0.9); }
+        .stock-low { 
+            background: rgba(244, 67, 54, 0.9);
+            animation: pulse 2s infinite;
+        }
+
+        .product-info {
+            padding: 10px;
+        }
+
+        .product-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--wb-price);
+            display: flex;
+            align-items: baseline;
+            gap: 2px;
+        }
+
+        .product-price span {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .product-name {
+            font-size: 13px;
+            color: #666;
+            margin-top: 4px;
+            line-height: 1.3;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            word-break: break-word;
+        }
+
+        .product-stock-info {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .stock-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .stock-dot.high { background: var(--wb-green); }
+        .stock-dot.medium { background: var(--wb-orange); }
+        .stock-dot.low { background: var(--wb-red); }
+
+        .stock-text { color: #666; }
+
+        .add-btn {
+            width: 100%;
+            padding: 10px;
+            background: #A425F2;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: all 0.2s;
+        }
+
+        .add-btn:active {
+            background: #8B1FD6;
+            transform: scale(0.97);
+        }
+
+        .add-btn.in-cart {
+            background: #E8E0F0;
+            color: #A425F2;
+        }
+
+        .add-btn:disabled {
+            background: #CCC;
+            cursor: not-allowed;
+            color: #999;
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .cart-empty-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+
+        .cart-empty-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .cart-empty-sub {
+            font-size: 14px;
+            color: #999;
+        }
+
+        .cart-list {
+            padding: 8px 0;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 12px;
+            padding: 12px;
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            align-items: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            object-fit: cover;
+            flex-shrink: 0;
+            background: #F0F0F5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+
+        .cart-item-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .cart-item-name {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cart-item-price {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .cart-item-stock {
+            font-size: 12px;
+            color: #999;
+            margin-top: 2px;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .qty-btn {
+            width: 32px;
+            height: 32px;
+            border: 1px solid #E8E8EC;
+            background: white;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #A425F2;
+            font-weight: 600;
+            transition: all 0.2s;
+            user-select: none;
+        }
+
+        .qty-btn:active { background: #F0F0F5; transform: scale(0.95); }
+        .qty-btn:disabled { color: #CCC; cursor: not-allowed; }
+
+        .qty-value {
+            font-size: 16px;
+            font-weight: 600;
+            min-width: 24px;
+            text-align: center;
+        }
+
+        .remove-btn {
+            background: none;
+            border: none;
+            color: #FF3A6E;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            margin-left: auto;
+            padding: 4px 8px;
+            transition: all 0.2s;
+        }
+
+        .remove-btn:active { color: #D6305E; transform: scale(0.95); }
+
+        .cart-summary {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 12px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+        }
+
+        .cart-total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .cart-total {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 16px;
+            background: #A425F2;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: all 0.2s;
+        }
+
+        .checkout-btn:active { background: #8B1FD6; transform: scale(0.98); }
+
+        .profile-header {
+            text-align: center;
+            padding: 24px 0;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #A425F2, #792EC0);
+            border-radius: 50%;
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: white;
+        }
+
+        .profile-name { font-size: 20px; font-weight: 700; }
+        .profile-email { font-size: 14px; color: #999; margin-top: 4px; }
+
+        .menu-list {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            border-bottom: 1px solid #F0F0F5;
+            cursor: pointer;
+            gap: 12px;
+            font-size: 16px;
+            transition: background 0.2s;
+            user-select: none;
+        }
+
+        .menu-item:active { background: #F6F6F9; }
+        .menu-item:last-child { border-bottom: none; }
+
+        .menu-icon { font-size: 22px; width: 32px; text-align: center; }
+        .menu-arrow { margin-left: auto; color: #CCC; font-size: 20px; }
+
+        .add-form {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+        }
+
+        .photo-upload {
+            width: 100%;
+            aspect-ratio: 1;
+            background: #F6F6F9;
+            border: 2px dashed #E8E8EC;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin-bottom: 16px;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.3s;
+            max-height: 300px;
+        }
+
+        .photo-upload:hover { border-color: #A425F2; }
+        .photo-upload.has-photo { border: 2px solid #A425F2; }
+
+        .photo-upload img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .photo-placeholder {
+            text-align: center;
+            color: #999;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .photo-placeholder span {
+            font-size: 48px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .form-group { margin-bottom: 16px; }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 6px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #E8E8EC;
+            border-radius: 12px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.2s;
+            background: #F9F9FB;
+        }
+
+        .form-input:focus { border-color: #A425F2; background: white; }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: #A425F2;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .submit-btn:active { background: #8B1FD6; transform: scale(0.98); }
+
+        .back-btn {
+            width: 100%;
+            padding: 14px;
+            background: #F0F0F5;
+            color: #666;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: all 0.2s;
+        }
+
+        .back-btn:active { background: #E0E0E5; }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            display: flex;
+            border-top: 1px solid #E8E8EC;
+            z-index: 100;
+            padding-bottom: env(safe-area-inset-bottom);
+            box-shadow: 0 -2px 8px rgba(0,0,0,0.05);
+        }
+
+        .nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 0 6px;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.2s;
+            border: none;
+            background: none;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 500;
+            position: relative;
+            user-select: none;
+        }
+
+        .nav-item.active { color: #A425F2; }
+        .nav-item .nav-icon { font-size: 22px; margin-bottom: 2px; }
+
+        .nav-badge {
+            position: absolute;
+            top: 4px;
+            left: 50%;
+            transform: translateX(10px);
+            background: #FF3A6E;
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            min-width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+        }
+
+        .my-products-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .my-product-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .my-product-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            object-fit: cover;
+            background: #F0F0F5;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .my-product-info { flex: 1; min-width: 0; }
+        .my-product-name {
+            font-weight: 600;
+            font-size: 15px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .my-product-price { font-weight: 700; font-size: 18px; color: #242424; }
+        .my-product-stock { font-size: 12px; color: #666; margin-top: 2px; }
+
+        .delete-product-btn {
+            background: #FF3A6E;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .delete-product-btn:active { background: #D6305E; transform: scale(0.95); }
+
+        .toast {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 999;
+            animation: toastIn 0.3s ease, toastOut 0.3s ease 2s forwards;
+            white-space: nowrap;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+            to { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+
+        @keyframes toastOut {
+            from { opacity: 1; }
+            to { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+
+        .empty-state-icon { font-size: 64px; margin-bottom: 12px; }
+        .empty-state-text { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+        .empty-state-sub { font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-logo" onclick="navigateTo('home')">
+            <div class="wb-icon">W</div>
+            <div>
+                <span class="header-super">SUPER</span>
+                <span class="header-title">Wildberries</span>
+            </div>
+        </div>
+        <div class="header-actions">
+            <div class="sync-status" id="syncStatus">
+                <span class="sync-dot"></span>
+                <span id="syncText">JSON</span>
+            </div>
+            <button class="header-btn" onclick="navigateTo('cart')">
+                🛒
+                <span class="badge" id="headerBadge" style="display:none">0</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="screen active" id="screen-home">
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Поиск товаров" id="searchInput" oninput="renderProducts()">
+            </div>
+            <div class="section-title">
+                Все товары
+                <span class="products-count" id="productsCount"></span>
+            </div>
+            <div class="products-grid" id="productsGrid"></div>
+            <div class="empty-state" id="noProducts" style="display:none;">
+                <div class="empty-state-icon">📦</div>
+                <div class="empty-state-text">Товаров пока нет</div>
+                <div class="empty-state-sub">Добавьте первый товар в профиле</div>
+            </div>
+        </div>
+
+        <div class="screen" id="screen-cart">
+            <div class="section-title">Корзина</div>
+            <div class="cart-empty" id="cartEmpty">
+                <div class="cart-empty-icon">🛒</div>
+                <div class="cart-empty-text">В корзине пока пусто</div>
+                <div class="cart-empty-sub">Добавляйте товары из каталога</div>
+            </div>
+            <div class="cart-list" id="cartList" style="display:none;"></div>
+            <div class="cart-summary" id="cartSummary" style="display:none;">
+                <div class="cart-total-row">
+                    <span>Итого</span>
+                    <span class="cart-total" id="cartTotal">0 ₽</span>
+                </div>
+                <button class="checkout-btn" onclick="checkout()">Оформить заказ</button>
+            </div>
+        </div>
+
+        <div class="screen" id="screen-profile">
+            <div class="profile-header">
+                <div class="profile-avatar">👤</div>
+                <div class="profile-name">Пользователь SWB</div>
+                <div class="profile-email">swb@wildberries.ru</div>
+            </div>
+            <div class="menu-list">
+                <div class="menu-item" onclick="navigateTo('add-product')">
+                    <span class="menu-icon">📸</span>
+                    <span>Добавить товар</span>
+                    <span class="menu-arrow">›</span>
+                </div>
+                <div class="menu-item" onclick="exportToJSON()">
+                    <span class="menu-icon">💾</span>
+                    <span>Скачать JSON</span>
+                    <span class="menu-arrow">›</span>
+                </div>
+            </div>
+            <div class="section-title" style="margin-top:20px;">
+                Мои товары
+                <span class="products-count" id="myProductsCount"></span>
+            </div>
+            <div class="my-products-list" id="myProductsList"></div>
+            <div class="empty-state" id="noMyProducts" style="display:none;">
+                <div class="empty-state-icon">📝</div>
+                <div class="empty-state-text">Нет добавленных товаров</div>
+                <div class="empty-state-sub">Добавьте товар через кнопку выше</div>
+            </div>
+        </div>
+
+        <div class="screen" id="screen-add-product">
+            <div class="section-title">Добавить товар</div>
+            <div class="add-form">
+                <div class="photo-upload" id="photoUpload" onclick="document.getElementById('fileInput').click()">
+                    <div class="photo-placeholder" id="photoPlaceholder">
+                        <span>📷</span>
+                        <div>Нажмите, чтобы сделать фото 1:1</div>
+                    </div>
+                    <img id="photoPreview" style="display:none;" alt="Предпросмотр фото">
+                </div>
+                <input type="file" id="fileInput" accept="image/*" capture="environment" style="display:none;" onchange="handlePhoto(event)">
+                
+                <div class="form-group">
+                    <label class="form-label">Название товара</label>
+                    <input type="text" class="form-input" id="inputName" placeholder="Введите название">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Цена (₽)</label>
+                    <input type="number" class="form-input" id="inputPrice" placeholder="0" min="1">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Количество на складе</label>
+                    <input type="number" class="form-input" id="inputStock" placeholder="0" min="0" value="10">
+                </div>
+                <button class="submit-btn" onclick="addNewProduct()">Добавить товар</button>
+                <button class="back-btn" onclick="navigateTo('profile')">← Назад в профиль</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <button class="nav-item active" id="nav-home" onclick="navigateTo('home')">
+            <span class="nav-icon">🏠</span>
+            Главная
+        </button>
+        <button class="nav-item" id="nav-cart" onclick="navigateTo('cart')">
+            <span class="nav-icon">🛒</span>
+            Корзина
+            <span class="nav-badge" id="navBadge" style="display:none;">0</span>
+        </button>
+        <button class="nav-item" id="nav-profile" onclick="navigateTo('profile')">
+            <span class="nav-icon">👤</span>
+            Профиль
+        </button>
+    </div>
+
+    <script>
+        const GITHUB_CONFIG = {
+            owner: '123weders',
+            repo: 'swb',
+            path: 'file.json',
+            branch: 'main'
+        };
+
+        let products = [];
+        let cart = [];
+
+        async function loadProductsFromJSON() {
+            try {
+                const url = `https://raw.githubusercontent.com/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/${GITHUB_CONFIG.branch}/${GITHUB_CONFIG.path}`;
+                const response = await fetch(url);
+                
+                if (!response.ok) throw new Error('JSON not found');
+                
+                const data = await response.json();
+                
+                if (data.products && Array.isArray(data.products)) {
+                    // Очищаем продукты перед загрузкой из JSON
+                    products = [];
+                    
+                    data.products.forEach(jsonProduct => {
+                        // Исправляем путь к изображению
+                        let imagePath = jsonProduct.image || '';
+                        if (imagePath.startsWith('../')) {
+                            imagePath = imagePath.replace('../', '');
+                        }
+                        
+                        products.push({
+                            id: jsonProduct.id,
+                            name: jsonProduct.name,
+                            price: jsonProduct.price,
+                            stock: jsonProduct.stock || 0,
+                            image: imagePath
+                        });
+                    });
+                    
+                    saveToLocalStorage();
+                    updateAllViews();
+                    document.getElementById('syncText').textContent = 'JSON ✓';
+                    console.log(`✅ Загружено ${products.length} товаров из JSON`);
+                    return true;
+                }
+            } catch (error) {
+                console.log('ℹ️ Используются локальные данные');
+                document.getElementById('syncText').textContent = 'Локально';
+                return false;
+            }
+        }
+
+        function exportToJSON() {
+            const productsForJSON = products.map(p => ({
+                id: p.id,
+                name: p.name,
+                price: p.price,
+                stock: p.stock || 0,
+                image: p.image ? p.image : ''
+            }));
+
+            const data = {
+                products: productsForJSON,
+                lastUpdated: new Date().toISOString(),
+                version: "2.0"
+            };
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'file.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showToast('JSON скачан ✅\nЗамените file.json в репозитории');
+        }
+
+        function loadFromLocalStorage() {
+            try {
+                const savedProducts = localStorage.getItem('swb_products');
+                const savedCart = localStorage.getItem('swb_cart');
+                
+                if (savedProducts) {
+                    products = JSON.parse(savedProducts);
+                    if (!Array.isArray(products)) products = [];
+                }
+                
+                if (savedCart) {
+                    cart = JSON.parse(savedCart);
+                    if (!Array.isArray(cart)) cart = [];
+                }
+                
+                products = products.map(p => ({
+                    ...p,
+                    stock: p.stock !== undefined ? p.stock : 0
+                }));
+            } catch (error) {
+                console.error('Ошибка загрузки:', error);
+                products = [];
+                cart = [];
+            }
+        }
+
+        function saveToLocalStorage() {
+            try {
+                localStorage.setItem('swb_products', JSON.stringify(products));
+                localStorage.setItem('swb_cart', JSON.stringify(cart));
+            } catch (error) {
+                console.error('Ошибка сохранения:', error);
+            }
+        }
+
+        function getStockClass(stock) {
+            if (stock > 10) return 'stock-high';
+            if (stock > 3) return 'stock-medium';
+            return 'stock-low';
+        }
+
+        function getStockText(stock) {
+            if (stock > 10) return `В наличии: ${stock} шт.`;
+            if (stock > 3) return `Осталось: ${stock} шт.`;
+            if (stock > 0) return `Заканчивается: ${stock} шт.`;
+            return 'Нет в наличии';
+        }
+
+        function getStockDotClass(stock) {
+            if (stock > 10) return 'high';
+            if (stock > 3) return 'medium';
+            return 'low';
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function updateAllViews() {
+            renderProducts();
+            renderMyProducts();
+            renderCart();
+            updateBadges();
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const noProducts = document.getElementById('noProducts');
+            const productsCount = document.getElementById('productsCount');
+            
+            if (!grid || !noProducts) return;
+            
+            const searchInput = document.getElementById('searchInput');
+            const search = searchInput ? searchInput.value.toLowerCase().trim() : '';
+            
+            let filtered = products;
+            if (search) {
+                filtered = products.filter(p => p.name.toLowerCase().includes(search));
+            }
+
+            if (productsCount) {
+                const totalStock = products.reduce((sum, p) => sum + (p.stock || 0), 0);
+                productsCount.textContent = `${filtered.length} товаров · ${totalStock} шт.`;
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                noProducts.style.display = 'block';
+            } else {
+                noProducts.style.display = 'none';
+                grid.innerHTML = filtered.map(p => {
+                    const inCart = cart.some(c => c.id === p.id);
+                    const cartItem = cart.find(c => c.id === p.id);
+                    const inCartQty = cartItem ? cartItem.qty : 0;
+                    const availableStock = (p.stock || 0) - inCartQty;
+                    const isOutOfStock = (p.stock || 0) <= 0 || availableStock <= 0;
+                    
+                    const imageHtml = p.image 
+                        ? `<img src="${p.image}" alt="${escapeHtml(p.name)}" onerror="this.parentElement.innerHTML='<div class=\\'product-image-placeholder\\'>📦</div>'">`
+                        : '<div class="product-image-placeholder">📦</div>';
+                    
+                    return `
+                        <div class="product-card">
+                            <div class="product-image">
+                                ${imageHtml}
+                                <div class="stock-badge ${getStockClass(p.stock || 0)}">
+                                    ${(p.stock || 0) > 0 ? `${p.stock} шт.` : 'Нет'}
+                                </div>
+                            </div>
+                            <div class="product-info">
+                                <div class="product-price">
+                                    ${p.price.toLocaleString()} <span>₽</span>
+                                </div>
+                                <div class="product-name">${escapeHtml(p.name)}</div>
+                                <div class="product-stock-info">
+                                    <span class="stock-dot ${getStockDotClass(p.stock || 0)}"></span>
+                                    <span class="stock-text">${getStockText(p.stock || 0)}</span>
+                                </div>
+                                <button class="add-btn ${inCart ? 'in-cart' : ''}" 
+                                        onclick="addToCart(${p.id})"
+                                        ${isOutOfStock ? 'disabled' : ''}>
+                                    ${isOutOfStock ? '❌ Нет в наличии' : inCart ? '✓ В корзине' : '🛒 В корзину'}
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        function renderCart() {
+            const cartEmpty = document.getElementById('cartEmpty');
+            const cartList = document.getElementById('cartList');
+            const cartSummary = document.getElementById('cartSummary');
+            
+            if (!cartEmpty || !cartList || !cartSummary) return;
+            
+            if (cart.length === 0) {
+                cartEmpty.style.display = 'block';
+                cartList.style.display = 'none';
+                cartSummary.style.display = 'none';
+                cartList.innerHTML = '';
+                return;
+            }
+
+            cartEmpty.style.display = 'none';
+            cartList.style.display = 'block';
+            cartSummary.style.display = 'block';
+
+            cartList.innerHTML = cart.map(item => {
+                const product = products.find(p => p.id === item.id);
+                const maxStock = product ? (product.stock || 0) : 0;
+                
+                const imageHtml = item.image 
+                    ? `<img src="${item.image}" class="cart-item-image" alt="${escapeHtml(item.name)}" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=\\'cart-item-image\\'>📦</div>'">`
+                    : '<div class="cart-item-image">📦</div>';
+                
+                return `
+                    <div class="cart-item">
+                        ${imageHtml}
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${escapeHtml(item.name)}</div>
+                            <div class="cart-item-price">${(item.price * item.qty).toLocaleString()} ₽</div>
+                            <div class="cart-item-stock">Доступно: ${maxStock} шт.</div>
+                            <div class="cart-item-actions">
+                                <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+                                <span class="qty-value">${item.qty}</span>
+                                <button class="qty-btn" onclick="changeQty(${item.id}, 1)" ${item.qty >= maxStock ? 'disabled' : ''}>+</button>
+                                <button class="remove-btn" onclick="removeFromCart(${item.id})">🗑 Удалить</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            document.getElementById('cartTotal').textContent = total.toLocaleString() + ' ₽';
+        }
+
+        function renderMyProducts() {
+            const list = document.getElementById('myProductsList');
+            const noProducts = document.getElementById('noMyProducts');
+            const myProductsCount = document.getElementById('myProductsCount');
+            
+            if (!list || !noProducts) return;
+
+            if (myProductsCount) {
+                const totalStock = products.reduce((sum, p) => sum + (p.stock || 0), 0);
+                myProductsCount.textContent = `${products.length} товаров · ${totalStock} шт.`;
+            }
+            
+            if (products.length === 0) {
+                list.innerHTML = '';
+                noProducts.style.display = 'block';
+            } else {
+                noProducts.style.display = 'none';
+                list.innerHTML = products.map(p => {
+                    const imageHtml = p.image 
+                        ? `<img src="${p.image}" class="my-product-img" alt="${escapeHtml(p.name)}" onerror="this.style.display='none'">`
+                        : '<div class="my-product-img">📦</div>';
+                    
+                    return `
+                        <div class="my-product-item">
+                            ${imageHtml}
+                            <div class="my-product-info">
+                                <div class="my-product-name">${escapeHtml(p.name)}</div>
+                                <div class="my-product-price">${p.price.toLocaleString()} ₽</div>
+                                <div class="my-product-stock">
+                                    <span class="stock-dot ${getStockDotClass(p.stock || 0)}"></span>
+                                    Остаток: ${p.stock || 0} шт.
+                                </div>
+                            </div>
+                            <button class="delete-product-btn" onclick="deleteProduct(${p.id})">🗑 Удалить</button>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            if ((product.stock || 0) <= 0) { showToast('Нет в наличии'); return; }
+            
+            const existing = cart.find(c => c.id === productId);
+            if (existing && existing.qty >= (product.stock || 0)) {
+                showToast('Больше нет в наличии');
+                return;
+            }
+            
+            if (existing) existing.qty += 1;
+            else cart.push({...product, qty: 1});
+            
+            saveToLocalStorage();
+            updateAllViews();
+            showToast('Добавлено в корзину ✅');
+        }
+
+        function changeQty(productId, delta) {
+            const item = cart.find(c => c.id === productId);
+            if (!item) return;
+            
+            const product = products.find(p => p.id === productId);
+            const maxStock = product ? (product.stock || 0) : 0;
+            const newQty = item.qty + delta;
+            
+            if (newQty <= 0) cart = cart.filter(c => c.id !== productId);
+            else if (newQty > maxStock) { showToast(`Доступно ${maxStock} шт.`); return; }
+            else item.qty = newQty;
+            
+            saveToLocalStorage();
+            updateAllViews();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(c => c.id !== productId);
+            saveToLocalStorage();
+            updateAllViews();
+        }
+
+        function deleteProduct(productId) {
+            if (!confirm('Удалить товар? Он также удалится из корзины.')) return;
+            products = products.filter(p => p.id !== productId);
+            cart = cart.filter(c => c.id !== productId);
+            saveToLocalStorage();
+            updateAllViews();
+            showToast('Товар удален');
+        }
+
+        function checkout() {
+            if (cart.length === 0) return;
+            
+            const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            const itemCount = cart.reduce((sum, item) => sum + item.qty, 0);
+            
+            if (confirm(`Оформить заказ на ${itemCount} шт. на сумму ${total.toLocaleString()} ₽?\n\nОстатки обновятся локально. Скачайте JSON для обновления в репозитории.`)) {
+                cart.forEach(item => {
+                    const product = products.find(p => p.id === item.id);
+                    if (product) {
+                        product.stock = Math.max(0, (product.stock || 0) - item.qty);
+                    }
+                });
+                
+                cart = [];
+                saveToLocalStorage();
+                updateAllViews();
+                showToast('Заказ оформлен! 🎉\nСкачайте JSON для обновления остатков');
+            }
+        }
+
+        function handlePhoto(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            if (file.size > 5 * 1024 * 1024) {
+                showToast('Файл > 5MB');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = e => {
+                const preview = document.getElementById('photoPreview');
+                const placeholder = document.getElementById('photoPlaceholder');
+                const upload = document.getElementById('photoUpload');
+                if (preview && placeholder && upload) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                    placeholder.style.display = 'none';
+                    upload.classList.add('has-photo');
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function addNewProduct() {
+            const name = document.getElementById('inputName').value.trim();
+            const price = parseInt(document.getElementById('inputPrice').value);
+            const stock = parseInt(document.getElementById('inputStock').value) || 0;
+            const preview = document.getElementById('photoPreview');
+            
+            if (!name) { showToast('Введите название'); return; }
+            if (!price || price <= 0) { showToast('Введите цену'); return; }
+            
+            let image = '';
+            if (preview && preview.style.display !== 'none') image = preview.src;
+            
+            const maxId = products.reduce((max, p) => Math.max(max, p.id || 0), 0);
+            products.unshift({ id: maxId + 1, name, price, stock, image });
+            saveToLocalStorage();
+            
+            document.getElementById('inputName').value = '';
+            document.getElementById('inputPrice').value = '';
+            document.getElementById('inputStock').value = '10';
+            if (preview) { preview.style.display = 'none'; preview.src = ''; }
+            document.getElementById('photoPlaceholder').style.display = 'block';
+            document.getElementById('photoUpload').classList.remove('has-photo');
+            document.getElementById('fileInput').value = '';
+            
+            showToast('Товар добавлен ✅');
+            setTimeout(() => navigateTo('profile'), 500);
+        }
+
+        function updateBadges() {
+            const count = cart.reduce((s, i) => s + (i.qty || 0), 0);
+            ['headerBadge', 'navBadge'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.textContent = count;
+                    el.style.display = count > 0 ? 'flex' : 'none';
+                }
+            });
+        }
+
+        function navigateTo(screen) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            
+            const screens = { home: 'screen-home', cart: 'screen-cart', profile: 'screen-profile', 'add-product': 'screen-add-product' };
+            const navs = { home: 'nav-home', cart: 'nav-cart', profile: 'nav-profile', 'add-product': 'nav-profile' };
+            
+            const screenEl = document.getElementById(screens[screen]);
+            if (screenEl) screenEl.classList.add('active');
+            
+            const navEl = document.getElementById(navs[screen]);
+            if (navEl) navEl.classList.add('active');
+            
+            if (screen === 'home') renderProducts();
+            if (screen === 'cart') renderCart();
+            if (screen === 'profile') renderMyProducts();
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showToast(message) {
+            document.querySelectorAll('.toast').forEach(t => t.remove());
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        async function initApp() {
+            console.log('🚀 Super Wildberries запускается...');
+            console.log('📁 Репозиторий: github.com/123weders/swb');
+            
+            loadFromLocalStorage();
+            await loadProductsFromJSON();
+            
+            updateAllViews();
+            console.log('✅ Приложение готово');
+        }
+
+        initApp();
+    </script>
+</body>
+</html>
