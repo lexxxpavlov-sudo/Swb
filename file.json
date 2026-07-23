@@ -1,0 +1,62 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "рокетка",
+      "price": 15,
+      "stock": 2,
+      "image": "1.png"
+    },
+    {
+      "id": 2,
+      "name": "рокетка АП",
+      "price": 25,
+      "stock": 1,
+      "image": "2.png"
+    },
+    {
+      "id": 3,
+      "name": "рокетка Т",
+      "price": 25,
+      "stock": 1,
+      "image": "3.png"
+    },
+    {
+      "id": 4,
+      "name": "каска",
+      "price": 20,
+      "stock": 1,
+      "image": "4.png"
+    },
+    {
+      "id": 5,
+      "name": "валан",
+      "price": 10,
+      "stock": 2,
+      "image": "5.png"
+    },
+    {
+      "id": 6,
+      "name": "огнетушитель",
+      "price": 30,
+      "stock": 1,
+      "image": "6.png"
+    },
+    {
+      "id": 7,
+      "name": "очки",
+      "price": 10,
+      "stock": 1,
+      "image": "7.png"
+    },
+    {
+      "id": 8,
+      "name": "медведь",
+      "price": 1,
+      "stock": 1,
+      "image": "8.png"
+    }
+  ],
+  "lastUpdated": "2026-07-22T14:45:10.820Z",
+  "version": "2.0"
+}
